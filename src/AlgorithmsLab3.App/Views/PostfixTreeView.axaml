@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgorithmsLab3.App.ViewModels"
+             xmlns:controls="using:AlgorithmsLab3.App.Controls"
+             xmlns:shared="using:AlgorithmsLab3.App.Views.Shared"
+             x:Class="AlgorithmsLab3.App.Views.PostfixTreeView"
+             x:DataType="vm:PostfixTreePageViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16,12,16,12" RowSpacing="10">
+
+    <StackPanel Grid.Row="0" Spacing="1">
+      <TextBlock Classes="section" Margin="0" Text="ЧАСТЬ 5 · БИНАРНОЕ ДЕРЕВО" />
+      <TextBlock Classes="page-head" Text="Бинарное дерево из записи со звёздочками" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,390" ColumnSpacing="12">
+
+      <Border Grid.Column="0" Classes="panel" Padding="10" ClipToBounds="True">
+        <Grid RowDefinitions="*,Auto">
+          <controls:TreeStepCanvas State="{Binding TreeState}" EmptyText="Дерево пока пусто — оно вырастет по мере чтения записи" />
+          <controls:LinearStripsCanvas Grid.Row="1" Strips="{Binding Strips}" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+        <shared:ExplanationCard DataContext="{Binding Player}" />
+
+        <Border Grid.Row="1" Classes="panel" Padding="8">
+          <TabControl>
+            <TabItem Header="Данные">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="4,8,10,4">
+                  <TextBlock Classes="muted"
+                             Text="Значения — узлы, * — «потомка нет». Лист пишется как «значение * *». Метки — числа, буквы или слова." />
+                  <TextBox Text="{Binding RecordText}" Classes="mono" Height="90"
+                           AcceptsReturn="True" TextWrapping="Wrap"
+                           Watermark="Например, 5 3 1 * * 4 * * 8 * *" />
+                  <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Button Classes="primary" Content="Построить" Command="{Binding BuildCommand}" />
+                    <Button Classes="ghost" Content="Другой пример" Command="{Binding ExampleCommand}" />
+                    <Button Classes="danger" Content="Очистить" Command="{Binding ClearCommand}" />
+                  </WrapPanel>
+                  <TextBlock Classes="muted" Text="{Binding Status}" />
+                  <Border Classes="card">
+                    <TextBlock Classes="muted"
+                               Text="Пример: 5 3 1 * * 4 * * 8 * * — корень 5, его потомки 3 и 8; у 3 потомки 1 и 4; узел 8 — лист." />
+                  </Border>
+                </StackPanel>
+              </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Журнал">
+              <shared:StepLogPanel DataContext="{Binding Player}" />
+            </TabItem>
+
+            <TabItem Header="Теория">
+              <shared:TheoryPanel DataContext="{Binding Theory}" />
+            </TabItem>
+          </TabControl>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="panel" Padding="14,10">
+      <shared:PlayerBar DataContext="{Binding Player}" />
+    </Border>
+
+  </Grid>
+</UserControl>

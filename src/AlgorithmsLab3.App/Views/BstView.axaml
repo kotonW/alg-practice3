@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgorithmsLab3.App.ViewModels"
+             xmlns:controls="using:AlgorithmsLab3.App.Controls"
+             xmlns:shared="using:AlgorithmsLab3.App.Views.Shared"
+             x:Class="AlgorithmsLab3.App.Views.BstView"
+             x:DataType="vm:BstPageViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16,12,16,12" RowSpacing="10">
+
+    <StackPanel Grid.Row="0" Spacing="1">
+      <TextBlock Classes="section" Margin="0" Text="ЧАСТЬ 3 · ДЕРЕВО" />
+      <TextBlock Classes="page-head" Text="Двоичное дерево поиска как множество" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,390" ColumnSpacing="12">
+
+      <Border Grid.Column="0" Classes="panel" Padding="10" ClipToBounds="True">
+        <Grid RowDefinitions="*,Auto">
+          <controls:TreeStepCanvas State="{Binding TreeState}" EmptyText="Дерево пусто — вставьте значение" />
+          <controls:LinearStripsCanvas Grid.Row="1" Strips="{Binding Strips}" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+        <shared:ExplanationCard DataContext="{Binding Player}" />
+
+        <Border Grid.Row="1" Classes="panel" Padding="8">
+          <TabControl>
+            <TabItem Header="Данные">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="4,8,10,4">
+                  <TextBlock Classes="muted" Text="Значение (целое число):" />
+                  <TextBox Text="{Binding ValueText}" Classes="mono" Watermark="Например, 42" />
+                  <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Button Classes="primary" Content="Вставить" Command="{Binding InsertCommand}" />
+                    <Button Classes="ghost" Content="Найти" Command="{Binding SearchCommand}" />
+                    <Button Classes="ghost" Content="Удалить" Command="{Binding RemoveCommand}" />
+                    <Button Classes="ghost" Content="Минимум" Command="{Binding MinCommand}" />
+                    <Button Classes="ghost" Content="Максимум" Command="{Binding MaxCommand}" />
+                  </WrapPanel>
+
+                  <TextBlock Classes="section" Text="ОБХОД ДЕРЕВА" Margin="0,6,0,0" />
+                  <ComboBox ItemsSource="{Binding TraversalOptions}"
+                            SelectedItem="{Binding SelectedTraversalOption}"
+                            HorizontalAlignment="Stretch">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="vm:TraversalOption">
+                        <TextBlock Text="{Binding Title}" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <Button Classes="primary" Content="Показать обход по шагам" Command="{Binding TraverseCommand}" />
+
+                  <WrapPanel ItemSpacing="8" LineSpacing="8" Margin="0,6,0,0">
+                    <Button Classes="ghost" Content="Случайное дерево" Command="{Binding RandomTreeCommand}" />
+                    <Button Classes="danger" Content="Очистить" Command="{Binding ClearCommand}" />
+                  </WrapPanel>
+
+                  <TextBlock Classes="muted" Text="{Binding Status}" />
+                  <Border Classes="card">
+                    <TextBlock Classes="info" Text="{Binding Stats}" />
+                  </Border>
+                </StackPanel>
+              </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Журнал">
+              <shared:StepLogPanel DataContext="{Binding Player}" />
+            </TabItem>
+
+            <TabItem Header="Теория">
+              <shared:TheoryPanel DataContext="{Binding Theory}" />
+            </TabItem>
+          </TabControl>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="panel" Padding="14,10">
+      <shared:PlayerBar DataContext="{Binding Player}" />
+    </Border>
+
+  </Grid>
+</UserControl>

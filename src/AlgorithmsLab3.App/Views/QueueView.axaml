@@ -1,0 +1,138 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgorithmsLab3.App.ViewModels"
+             xmlns:bench="using:AlgorithmsLab3.Domain.Benchmarks"
+             xmlns:controls="using:AlgorithmsLab3.App.Controls"
+             xmlns:shared="using:AlgorithmsLab3.App.Views.Shared"
+             x:Class="AlgorithmsLab3.App.Views.QueueView"
+             x:DataType="vm:QueuePageViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16,12,16,12" RowSpacing="10">
+
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <StackPanel Spacing="1">
+        <TextBlock Classes="section" Margin="0" Text="ЧАСТЬ 2 · ОЧЕРЕДЬ" />
+        <TextBlock Classes="page-head" Text="Очередь на собственном связном списке" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+        <TextBlock Classes="muted" Text="Режим:" VerticalAlignment="Center" />
+        <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}" MinWidth="300">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:QueueModeOption">
+              <TextBlock Text="{Binding Title}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+    </Grid>
+
+    <!-- Пошаговый режим -->
+    <Grid Grid.Row="1" ColumnDefinitions="*,390" ColumnSpacing="12" IsVisible="{Binding IsStepMode}">
+
+      <Border Grid.Column="0" Classes="panel" Padding="10" ClipToBounds="True">
+        <controls:LinearStripsCanvas Strips="{Binding Strips}" VerticalAlignment="Stretch" />
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+        <shared:ExplanationCard DataContext="{Binding Player}" />
+
+        <Border Grid.Row="1" Classes="panel" Padding="8">
+          <TabControl>
+            <TabItem Header="Данные">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="4,8,10,4">
+                  <TextBlock Classes="muted"
+                             Text="Команды через пробел: 1,значение — Enqueue · 2 — Dequeue · 3 — Peek · 4 — isEmpty · 5 — Print." />
+                  <TextBox Text="{Binding CommandInput}" Classes="mono" Height="110"
+                           AcceptsReturn="True" TextWrapping="Wrap"
+                           ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                  <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Button Classes="primary" Content="Выполнить по шагам" Command="{Binding RunCurrentCommand}" />
+                    <Button Classes="ghost" Content="Открыть файл…" Click="LoadFileClick" />
+                    <Button Classes="ghost" Content="Пример" Command="{Binding LoadSampleCommand}" />
+                    <Button Classes="ghost" Content="Случайный набор" Command="{Binding GenerateRandomCommand}" />
+                  </WrapPanel>
+                  <TextBlock Classes="muted" Text="{Binding Status}" />
+                  <Border Classes="card">
+                    <StackPanel Spacing="4">
+                      <TextBlock Classes="section" Margin="0" Text="ИТОГ" />
+                      <TextBlock Classes="mono" TextWrapping="Wrap" Text="{Binding ResultText}" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Журнал">
+              <shared:StepLogPanel DataContext="{Binding Player}" />
+            </TabItem>
+
+            <TabItem Header="Теория">
+              <shared:TheoryPanel DataContext="{Binding Theory}" />
+            </TabItem>
+          </TabControl>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- Замеры -->
+    <Border Grid.Row="1" Classes="panel" Padding="16" IsVisible="{Binding IsBenchMode}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="section" Margin="0" Text="ЗАМЕРЫ ВРЕМЕНИ" />
+              <TextBlock Classes="app-title" Text="Своя очередь на списке и стандартная Queue&lt;T&gt;" />
+              <TextBlock Classes="muted" MaxWidth="900"
+                         Text="Каждый набор команд выполняется в обеих реализациях, результаты сверяются. «Отношение» меньше 1× — своя очередь быстрее." />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+              <Button Classes="primary" Content="Запустить замеры" Command="{Binding RunBenchmarksCommand}" />
+              <Button Classes="ghost" Content="Экспорт CSV" Click="ExportBenchmarksClick" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="muted" Text="{Binding BenchmarkStatus}" />
+          <Grid ColumnDefinitions="1.8*,1.1*,75,100,100,75,80,55" Margin="8,8,8,2">
+            <TextBlock Classes="section" Text="НАБОР" Margin="0" />
+            <TextBlock Grid.Column="1" Classes="section" Text="ГРУППА" Margin="0" />
+            <TextBlock Grid.Column="2" Classes="section" Text="ОПЕРАЦИЙ" Margin="0" />
+            <TextBlock Grid.Column="3" Classes="section" Text="СПИСОК" Margin="0" />
+            <TextBlock Grid.Column="4" Classes="section" Text="QUEUE&lt;T&gt;" Margin="0" />
+            <TextBlock Grid.Column="5" Classes="section" Text="ОТНОШ." Margin="0" />
+            <TextBlock Grid.Column="6" Classes="section" Text="РАЗНИЦА" Margin="0" />
+            <TextBlock Grid.Column="7" Classes="section" Text="СОВП." Margin="0" />
+          </Grid>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding BenchmarkRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="bench:QueueBenchmarkRow">
+                <Border Classes="log-row">
+                  <Grid ColumnDefinitions="1.8*,1.1*,75,100,100,75,80,55">
+                    <StackPanel Spacing="1">
+                      <TextBlock Text="{Binding Name}" Classes="value" />
+                      <TextBlock Text="{Binding Description}" Classes="muted" FontSize="11" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Group}" Classes="info" />
+                    <TextBlock Grid.Column="2" Text="{Binding Operations}" Classes="mono" />
+                    <TextBlock Grid.Column="3" Text="{Binding LinkedTotalMilliseconds, StringFormat={}{0:F3} мс}" Classes="mono" />
+                    <TextBlock Grid.Column="4" Text="{Binding StandardTotalMilliseconds, StringFormat={}{0:F3} мс}" Classes="mono" />
+                    <TextBlock Grid.Column="5" Text="{Binding Ratio, StringFormat={}{0:F2}×}" Classes="mono" />
+                    <TextBlock Grid.Column="6" Text="{Binding DifferencePercent, StringFormat={}{0:F1} %}" Classes="mono" />
+                    <TextBlock Grid.Column="7" Text="{Binding MatchText}" Classes="mono" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <Border Grid.Row="2" Classes="panel" Padding="14,10" IsVisible="{Binding IsStepMode}">
+      <shared:PlayerBar DataContext="{Binding Player}" />
+    </Border>
+
+  </Grid>
+</UserControl>

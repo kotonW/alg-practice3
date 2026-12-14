@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgorithmsLab3.App.ViewModels"
+             xmlns:controls="using:AlgorithmsLab3.App.Controls"
+             xmlns:shared="using:AlgorithmsLab3.App.Views.Shared"
+             x:Class="AlgorithmsLab3.App.Views.CycleView"
+             x:DataType="vm:CyclePageViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16,12,16,12" RowSpacing="10">
+
+    <StackPanel Grid.Row="0" Spacing="1">
+      <TextBlock Classes="section" Margin="0" Text="ЧАСТЬ 3 · СВЯЗНЫЙ СПИСОК" />
+      <TextBlock Classes="page-head" Text="Поиск цикла в списке: «черепаха и заяц»" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,390" ColumnSpacing="12">
+
+      <Border Grid.Column="0" Classes="panel" Padding="10" ClipToBounds="True">
+        <Grid RowDefinitions="*,Auto">
+          <controls:CycleListCanvas State="{Binding State}" />
+          <Border Grid.Row="1" Classes="card" Margin="4,6,4,2">
+            <TextBlock Classes="info" Text="{Binding Summary}" />
+          </Border>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+        <shared:ExplanationCard DataContext="{Binding Player}" />
+
+        <Border Grid.Row="1" Classes="panel" Padding="8">
+          <TabControl>
+            <TabItem Header="Данные">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="4,8,10,4">
+                  <TextBlock Classes="muted" Text="Значения узлов через пробел:" />
+                  <TextBox Text="{Binding ValuesText}" Classes="mono" Height="84"
+                           AcceptsReturn="True" TextWrapping="Wrap" />
+                  <CheckBox IsChecked="{Binding CreateCycle}" Content="Замкнуть хвост списка на узел" />
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBox Text="{Binding CycleIndexText}" Classes="mono" />
+                    <TextBlock Grid.Column="1" Classes="muted" VerticalAlignment="Center" Text="номер узла с 0" />
+                  </Grid>
+                  <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Button Classes="primary" Content="Запустить алгоритм" Command="{Binding RunCommand}" />
+                    <Button Classes="ghost" Content="Случайный с циклом" Command="{Binding RandomExampleCommand}" />
+                    <Button Classes="ghost" Content="Без цикла" Command="{Binding LinearExampleCommand}" />
+                  </WrapPanel>
+                  <TextBlock Classes="muted" Text="{Binding Status}" />
+                </StackPanel>
+              </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Журнал">
+              <shared:StepLogPanel DataContext="{Binding Player}" />
+            </TabItem>
+
+            <TabItem Header="Теория">
+              <shared:TheoryPanel DataContext="{Binding Theory}" />
+            </TabItem>
+          </TabControl>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="panel" Padding="14,10">
+      <shared:PlayerBar DataContext="{Binding Player}" />
+    </Border>
+
+  </Grid>
+</UserControl>

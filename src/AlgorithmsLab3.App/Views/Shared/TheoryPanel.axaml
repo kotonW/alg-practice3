@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:th="using:AlgorithmsLab3.App.Theory"
+             x:Class="AlgorithmsLab3.App.Views.Shared.TheoryPanel"
+             x:DataType="th:TheoryInfo">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="10" Margin="2,2,12,2">
+      <TextBlock Classes="app-title" FontSize="16" TextWrapping="Wrap" Text="{Binding Title}" />
+      <ItemsControl ItemsSource="{Binding Sections}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="th:TheorySection">
+            <StackPanel Spacing="3" Margin="0,0,0,12">
+              <TextBlock Classes="section" Margin="0" Text="{Binding Heading}" />
+              <TextBlock Classes="info" Text="{Binding Body}" />
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgorithmsLab3.App.ViewModels"
+             x:Class="AlgorithmsLab3.App.Views.Shared.ExplanationCard"
+             x:DataType="vm:StepPlayerViewModel">
+
+  <Border Classes="explain"
+          Classes.good="{Binding CurrentIsGood}"
+          Classes.bad="{Binding CurrentIsBad}"
+          Classes.warn="{Binding CurrentIsWarn}">
+    <StackPanel Spacing="6">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="section" Margin="0" Text="{Binding KindText}" />
+        <TextBlock Grid.Column="1" Classes="muted" Text="{Binding CounterText}" />
+      </Grid>
+      <TextBlock Classes="app-title" FontSize="15" TextWrapping="Wrap" Text="{Binding StepTitle}" />
+      <ScrollViewer MaxHeight="200" VerticalScrollBarVisibility="Auto">
+        <TextBlock Classes="info" Text="{Binding StepText}" />
+      </ScrollViewer>
+    </StackPanel>
+  </Border>
+</UserControl>
