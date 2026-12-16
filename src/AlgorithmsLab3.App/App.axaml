@@ -12,9 +12,6 @@
     <DataTemplate DataType="vm:QueuePageViewModel">
       <views:QueueView />
     </DataTemplate>
-    <DataTemplate DataType="vm:CyclePageViewModel">
-      <views:CycleView />
-    </DataTemplate>
     <DataTemplate DataType="vm:PlaylistPageViewModel">
       <views:PlaylistView />
     </DataTemplate>
@@ -26,15 +23,6 @@
     </DataTemplate>
     <DataTemplate DataType="vm:TriePageViewModel">
       <views:TrieView />
-    </DataTemplate>
-    <DataTemplate DataType="vm:DfsPageViewModel">
-      <views:GraphPageView />
-    </DataTemplate>
-    <DataTemplate DataType="vm:BfsPageViewModel">
-      <views:GraphPageView />
-    </DataTemplate>
-    <DataTemplate DataType="vm:BstPageViewModel">
-      <views:BstView />
     </DataTemplate>
     <DataTemplate DataType="vm:LinkedListPageViewModel">
       <views:LinkedListView />

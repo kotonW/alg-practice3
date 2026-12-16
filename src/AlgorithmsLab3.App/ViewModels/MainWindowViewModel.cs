@@ -22,10 +22,6 @@ public partial class MainWindowViewModel : ObservableObject
         var trie = new TriePageViewModel();
         var lists = new LinkedListPageViewModel();
         var postfixTree = new PostfixTreePageViewModel();
-        var cycle = new CyclePageViewModel();
-        var dfs = new DfsPageViewModel();
-        var bfs = new BfsPageViewModel();
-        var bst = new BstPageViewModel();
 
         Items =
         [
@@ -37,10 +33,6 @@ public partial class MainWindowViewModel : ObservableObject
             new NavigationItem { Badge = "3", Title = "Автодополнение", Subtitle = "Дерево: префиксное дерево (Trie)", Content = trie },
             new NavigationItem { Badge = "4", Title = "Операции со списком", Subtitle = "13 алгоритмов по шагам", Content = lists },
             new NavigationItem { Badge = "5", Title = "Бинарное дерево", Subtitle = "Построение из записи по шагам", Content = postfixTree },
-            new NavigationItem { Badge = "+", Title = "Цикл в списке", Subtitle = "Дополнительно · Флойд по шагам", Content = cycle },
-            new NavigationItem { Badge = "+", Title = "DFS на стеке", Subtitle = "Дополнительно · обход в глубину", Content = dfs },
-            new NavigationItem { Badge = "+", Title = "BFS на очереди", Subtitle = "Дополнительно · обход в ширину", Content = bfs },
-            new NavigationItem { Badge = "+", Title = "BST-множество", Subtitle = "Дополнительно · вставка, поиск, удаление", Content = bst },
         ];
 
         _selectedItem = Items[0];
