@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AlgorithmsLab3.App.ViewModels"
+             xmlns:controls="using:AlgorithmsLab3.App.Controls"
+             xmlns:shared="using:AlgorithmsLab3.App.Views.Shared"
+             x:Class="AlgorithmsLab3.App.Views.PlaylistView"
+             x:DataType="vm:PlaylistPageViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16,12,16,12" RowSpacing="10">
+
+    <StackPanel Grid.Row="0" Spacing="1">
+      <TextBlock Classes="section" Margin="0" Text="ЧАСТЬ 3 · СПИСОК" />
+      <TextBlock Classes="page-head" Text="Плейлист на двусвязном списке" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,390" ColumnSpacing="12">
+
+      <Border Grid.Column="0" Classes="panel" Padding="10" ClipToBounds="True">
+        <Grid RowDefinitions="*,Auto">
+          <controls:PlaylistCanvas State="{Binding State}" />
+          <controls:LinearStripsCanvas Grid.Row="1" Strips="{Binding Strips}" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+        <shared:ExplanationCard DataContext="{Binding Player}" />
+
+        <Border Grid.Row="1" Classes="panel" Padding="8">
+          <TabControl>
+            <TabItem Header="Данные">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" Margin="4,8,10,4">
+                  <TextBlock Classes="section" Margin="0" Text="ПЕРЕХОДЫ" />
+                  <UniformGrid Columns="2">
+                    <Button Classes="primary" Content="◀ Предыдущий" Command="{Binding PreviousTrackCommand}"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" />
+                    <Button Classes="primary" Content="Следующий ▶" Command="{Binding NextTrackCommand}"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" />
+                  </UniformGrid>
+                  <Button Classes="danger" Content="Удалить текущий трек" Command="{Binding RemoveCurrentCommand}"
+                          HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+
+                  <TextBlock Classes="section" Margin="0,8,0,0" Text="НОВЫЙ ТРЕК" />
+                  <TextBox Text="{Binding TitleText}" Watermark="Название" />
+                  <TextBox Text="{Binding ArtistText}" Watermark="Исполнитель" />
+                  <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Button Classes="ghost" Content="В конец" Command="{Binding AddToEndCommand}" />
+                    <Button Classes="ghost" Content="Играть следующим" Command="{Binding AddNextCommand}" />
+                    <Button Classes="ghost" Content="Из набора" Command="{Binding AddSampleCommand}" />
+                    <Button Classes="ghost" Content="Сбросить" Command="{Binding ResetCommand}" />
+                  </WrapPanel>
+
+                  <TextBlock Classes="muted" Text="{Binding Status}" />
+                  <Border Classes="card">
+                    <TextBlock Classes="info" Text="{Binding Info}" />
+                  </Border>
+                </StackPanel>
+              </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Журнал">
+              <shared:StepLogPanel DataContext="{Binding Player}" />
+            </TabItem>
+
+            <TabItem Header="Теория">
+              <shared:TheoryPanel DataContext="{Binding Theory}" />
+            </TabItem>
+          </TabControl>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="panel" Padding="14,10">
+      <shared:PlayerBar DataContext="{Binding Player}" />
+    </Border>
+
+  </Grid>
+</UserControl>
