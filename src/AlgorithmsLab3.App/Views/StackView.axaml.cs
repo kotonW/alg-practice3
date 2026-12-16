@@ -23,6 +23,34 @@ public partial class StackView : UserControl
         }
     }
 
+    private async void LoadPostfixFileClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not StackPageViewModel viewModel)
+        {
+            return;
+        }
+
+        var result = await FileDialogService.PickTextFileAsync(this);
+        if (result is { } file)
+        {
+            viewModel.LoadPostfixFromFile(file.Text, file.Name);
+        }
+    }
+
+    private async void LoadInfixFileClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not StackPageViewModel viewModel)
+        {
+            return;
+        }
+
+        var result = await FileDialogService.PickTextFileAsync(this);
+        if (result is { } file)
+        {
+            viewModel.LoadInfixFromFile(file.Text, file.Name);
+        }
+    }
+
     private async void ExportBenchmarksClick(object? sender, RoutedEventArgs e)
     {
         if (DataContext is not StackPageViewModel viewModel)

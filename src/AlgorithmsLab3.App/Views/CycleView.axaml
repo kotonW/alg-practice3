@@ -9,7 +9,7 @@
   <Grid RowDefinitions="Auto,*,Auto" Margin="16,12,16,12" RowSpacing="10">
 
     <StackPanel Grid.Row="0" Spacing="1">
-      <TextBlock Classes="section" Margin="0" Text="ЧАСТЬ 3 · СВЯЗНЫЙ СПИСОК" />
+      <TextBlock Classes="section" Margin="0" Text="ДОПОЛНИТЕЛЬНО · СВЯЗНЫЙ СПИСОК" />
       <TextBlock Classes="page-head" Text="Поиск цикла в списке: «черепаха и заяц»" />
     </StackPanel>
 

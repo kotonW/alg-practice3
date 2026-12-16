@@ -10,6 +10,7 @@ public partial class PostfixTreePageViewModel : StepPageViewModelBase
 {
     private static readonly string[] Examples =
     [
+        "ABD*G***CE**FH**J**",
         "5 3 1 * * 4 * * 8 * *",
         "K A * * B * *",
         "корень левое * * правое * *",
@@ -19,7 +20,7 @@ public partial class PostfixTreePageViewModel : StepPageViewModelBase
     private int _exampleIndex = 1;
 
     [ObservableProperty]
-    private string _recordText = "5 3 1 * * 4 * * 8 * *";
+    private string _recordText = "ABD*G***CE**FH**J**";
 
     [ObservableProperty]
     private TreeStepState? _treeState;
@@ -31,7 +32,7 @@ public partial class PostfixTreePageViewModel : StepPageViewModelBase
     {
         Theory = TheoryLibrary.PostfixTree;
         Player.IdleTitle = "Введите запись дерева";
-        Player.IdleText = "Значения — это узлы, звёздочка * — «потомка нет». Нажмите «Построить», и дерево будет расти по токенам.";
+        Player.IdleText = "Каждый символ — узел, звёздочка * — «потомка нет». Пример из задания: ABD*G***CE**FH**J**. Нажмите «Построить», и дерево будет расти по символам.";
         Build();
     }
 

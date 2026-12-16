@@ -32,7 +32,7 @@ public static class PostfixTreeStepper
     {
         ArgumentNullException.ThrowIfNull(text);
         var rec = new StepRecorder<TreeStepState>();
-        var tokens = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        var tokens = PostfixTree.Tokenize(text);
 
         SNode? root = null;
         var frames = new List<Frame>(); // последний — вершина стека
@@ -79,7 +79,7 @@ public static class PostfixTreeStepper
 
         if (tokens.Length == 0)
         {
-            rec.Add(StepKind.Error, "Запись пуста", "Введите запись дерева, например: 5 3 1 * * 4 * * 8 * *", Snap(-1, null));
+            rec.Add(StepKind.Error, "Запись пуста", "Введите запись дерева, например: ABD*G***CE**FH**J**", Snap(-1, null));
             return rec.ToList();
         }
 

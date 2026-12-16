@@ -15,6 +15,18 @@
     <DataTemplate DataType="vm:CyclePageViewModel">
       <views:CycleView />
     </DataTemplate>
+    <DataTemplate DataType="vm:PlaylistPageViewModel">
+      <views:PlaylistView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:BrowserPageViewModel">
+      <views:BrowserView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PrintQueuePageViewModel">
+      <views:PrintQueueView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:TriePageViewModel">
+      <views:TrieView />
+    </DataTemplate>
     <DataTemplate DataType="vm:DfsPageViewModel">
       <views:GraphPageView />
     </DataTemplate>

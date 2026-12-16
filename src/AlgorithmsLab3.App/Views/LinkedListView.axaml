@@ -81,9 +81,13 @@
                     <TextBox Grid.Column="3" Text="{Binding SecondPositionText}" Classes="mono" />
                   </Grid>
                   <StackPanel Spacing="4" IsVisible="{Binding ShowSecond}">
-                    <TextBlock Classes="muted" Text="Второй список:" />
+                    <TextBlock Classes="muted" Text="Второй список (E):" />
                     <TextBox Text="{Binding SecondListText}" Classes="mono" Height="52"
                              AcceptsReturn="True" TextWrapping="Wrap" />
+                    <Button Classes="ghost" Content="Прочитать E из файла…" Click="LoadSecondFileClick"
+                            HorizontalAlignment="Left" />
+                    <TextBlock Classes="muted"
+                               Text="Либо загрузите один файл через «Файл…» в разделе «Список»: первая строка — L, вторая — E." />
                   </StackPanel>
 
                   <Button Classes="primary" Content="Показать по шагам" Command="{Binding RunOperationCommand}"

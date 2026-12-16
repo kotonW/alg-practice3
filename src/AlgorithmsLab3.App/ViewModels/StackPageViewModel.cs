@@ -65,6 +65,11 @@ public partial class StackPageViewModel : StepPageViewModelBase
 
     public IReadOnlyList<StackModeOption> Modes { get; }
 
+    public string ComplexityText =>
+        "Оценка сложности. Вычисление постфиксной записи: время O(n), память O(n) в худшем случае — "
+        + "каждый токен читается один раз, а в стеке одновременно лежит не больше операндов, чем токенов. "
+        + "Перевод инфикса в постфикс: время O(n), память O(n). Каждая операция стека — O(1).";
+
     public ObservableCollection<StackBenchmarkRow> BenchmarkRows { get; } = [];
 
     public bool IsStepMode => SelectedMode.Mode != StackMode.Benchmarks;
@@ -117,7 +122,9 @@ public partial class StackPageViewModel : StepPageViewModelBase
                 Player.IdleTitle = "Введите постфиксную запись";
                 Player.IdleText = "Например: 7 8 + 3 2 + /";
                 var postfixSteps = ExpressionStepper.EvaluatePostfix(PostfixInput, out var postfixResult);
-                ResultText = postfixResult is null ? "Ошибка в записи — последний шаг объясняет причину." : "Результат: " + postfixResult;
+                ResultText = postfixResult is null
+                    ? "Ошибка в записи — последний шаг объясняет причину."
+                    : "Результат: " + postfixResult + "\n" + MetricsOf(PostfixInput);
                 Status = $"Готово: {postfixSteps.Count} шагов.";
                 Player.Load(postfixSteps);
                 if (postfixResult is null)
@@ -134,7 +141,7 @@ public partial class StackPageViewModel : StepPageViewModelBase
                 var infixSteps = ExpressionStepper.InfixToResult(InfixInput, out var postfix, out var infixResult);
                 ResultText = postfix is null
                     ? "Ошибка в выражении — последний шаг объясняет причину."
-                    : $"Постфикс: {postfix}" + (infixResult is null ? string.Empty : $"\nЗначение: {infixResult}");
+                    : $"Постфикс: {postfix}" + (infixResult is null ? string.Empty : $"\nЗначение: {infixResult}\n{InfixMetrics(InfixInput)}");
                 Status = $"Готово: {infixSteps.Count} шагов.";
                 Player.Load(infixSteps);
                 if (postfix is null || infixResult is null)
@@ -148,6 +155,50 @@ public partial class StackPageViewModel : StepPageViewModelBase
                 Theory = TheoryLibrary.StackCommands;
                 break;
         }
+    }
+
+    private static string MetricsOf(string postfix)
+    {
+        try
+        {
+            var result = PostfixEvaluator.Evaluate(postfix);
+            return $"Токенов: {result.TokenCount:N0} · операций: {result.OperationCount:N0} · "
+                + $"максимум в стеке: {result.MaxStackDepth:N0} · сложность O(n)";
+        }
+        catch (ExpressionException)
+        {
+            return string.Empty;
+        }
+    }
+
+    private static string InfixMetrics(string infix)
+    {
+        try
+        {
+            var result = PostfixEvaluator.Evaluate(InfixToPostfixConverter.Convert(infix).Tokens);
+            return $"Токенов: {result.TokenCount:N0} · операций: {result.OperationCount:N0} · "
+                + $"максимум в стеке: {result.MaxStackDepth:N0} · сложность O(n)";
+        }
+        catch (ExpressionException)
+        {
+            return string.Empty;
+        }
+    }
+
+    public void LoadPostfixFromFile(string text, string fileName)
+    {
+        PostfixInput = text.Trim();
+        SelectedMode = Modes[1];
+        RunCurrent();
+        Status = $"Постфиксная запись прочитана из файла «{fileName}».";
+    }
+
+    public void LoadInfixFromFile(string text, string fileName)
+    {
+        InfixInput = text.Trim();
+        SelectedMode = Modes[2];
+        RunCurrent();
+        Status = $"Выражение прочитано из файла «{fileName}».";
     }
 
     [RelayCommand]

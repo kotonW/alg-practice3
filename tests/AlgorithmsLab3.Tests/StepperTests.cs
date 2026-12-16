@@ -128,6 +128,27 @@ public sealed class StepperTests
         }
     }
 
+    [Fact]
+    public void PostfixTreeAcceptsRecordFromAssignmentWithoutSpaces()
+    {
+        const string record = "ABD*G***CE**FH**J**";
+        var tree = PostfixTree.Parse(record);
+        Assert.Equal(9, tree.Count);
+        Assert.Equal(4, tree.Height);
+        Assert.Equal(4, tree.Leaves);
+        Assert.Equal("A", tree.Root.Label);
+        Assert.Null(tree.Root.Left!.Right);
+        Assert.Equal("G", tree.Root.Left.Left!.Right!.Label);
+
+        var steps = PostfixTreeStepper.Run(record);
+        AssertHasExplanations(steps);
+        Assert.Equal(StepKind.Result, steps[^1].Kind);
+        Assert.Equal(9, steps[^1].State.NodeCount);
+
+        // С пробелами то же дерево получается тем же результатом.
+        Assert.Equal(9, PostfixTree.Parse("A B D * G * * * C E * * F H * * J * *").Count);
+    }
+
     [Theory]
     [InlineData("2 + 2 * (3 - 1) ^ 2 + sqrt(16)")]
     [InlineData("-3 + 4")]

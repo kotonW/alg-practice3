@@ -31,10 +31,10 @@
               <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Spacing="8" Margin="4,8,10,4">
                   <TextBlock Classes="muted"
-                             Text="Значения — узлы, * — «потомка нет». Лист пишется как «значение * *». Метки — числа, буквы или слова." />
+                             Text="Без пробелов каждый символ — узел (как в задании: ABD*G***CE**FH**J**). Если нужны метки из нескольких символов, разделяйте токены пробелами. * — «потомка нет»." />
                   <TextBox Text="{Binding RecordText}" Classes="mono" Height="90"
                            AcceptsReturn="True" TextWrapping="Wrap"
-                           Watermark="Например, 5 3 1 * * 4 * * 8 * *" />
+                           Watermark="Например, ABD*G***CE**FH**J**" />
                   <WrapPanel ItemSpacing="8" LineSpacing="8">
                     <Button Classes="primary" Content="Построить" Command="{Binding BuildCommand}" />
                     <Button Classes="ghost" Content="Другой пример" Command="{Binding ExampleCommand}" />
@@ -43,7 +43,7 @@
                   <TextBlock Classes="muted" Text="{Binding Status}" />
                   <Border Classes="card">
                     <TextBlock Classes="muted"
-                               Text="Пример: 5 3 1 * * 4 * * 8 * * — корень 5, его потомки 3 и 8; у 3 потомки 1 и 4; узел 8 — лист." />
+                               Text="Пример из задания: ABD*G***CE**FH**J** — корень A; у A слева B (у B справа пусто), справа C. Лист записывается как «символ * *»." />
                   </Border>
                 </StackPanel>
               </ScrollViewer>

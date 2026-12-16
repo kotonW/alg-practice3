@@ -258,9 +258,39 @@ public partial class LinkedListPageViewModel : StepPageViewModelBase
 
     public void LoadValuesFromFile(string text, string fileName)
     {
+        // Для «дописать список E» файл может содержать два списка: первая строка — L, вторая — E.
+        var lines = text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        if (SelectedOperation.Operation == ListOperation.Append && lines.Length >= 2)
+        {
+            SecondListText = lines[1];
+            ValuesText = lines[0];
+            ApplyValues();
+            Status = $"Из файла «{fileName}» прочитаны оба списка: L ({_list.Count} узл.) и E.";
+            return;
+        }
+
         ValuesText = text;
         ApplyValues();
         Status = $"Загружен файл «{fileName}»: {_list.Count} узл(а/ов).";
+    }
+
+    public void LoadSecondListFromFile(string text, string fileName)
+    {
+        try
+        {
+            var values = ParseValues(text);
+            if (values.Count == 0)
+            {
+                throw new FormatException("В файле нет целых чисел.");
+            }
+
+            SecondListText = string.Join(' ', values);
+            Status = $"Второй список (E) прочитан из файла «{fileName}»: {values.Count} знач.";
+        }
+        catch (Exception exception)
+        {
+            Status = "Ошибка чтения файла: " + exception.Message;
+        }
     }
 
     private ListOperationArgs BuildArgs(ListOperationOption option, int count)

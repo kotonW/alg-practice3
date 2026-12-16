@@ -61,8 +61,11 @@
                                Text="Операции: + − * / : ^ и функции ln cos sin tg sqrt abs. Всё через пробел. Пример: 7 8 + 3 2 + /" />
                     <TextBox Text="{Binding PostfixInput}" Classes="mono" Height="80"
                              AcceptsReturn="True" TextWrapping="Wrap" />
-                    <Button Classes="primary" Content="Вычислить по шагам" Command="{Binding RunCurrentCommand}"
-                            HorizontalAlignment="Left" />
+                    <WrapPanel ItemSpacing="8" LineSpacing="8">
+                      <Button Classes="primary" Content="Вычислить по шагам" Command="{Binding RunCurrentCommand}" />
+                      <Button Classes="ghost" Content="Открыть файл…" Click="LoadPostfixFileClick" />
+                    </WrapPanel>
+                    <TextBlock Classes="muted" Text="{Binding ComplexityText}" />
                   </StackPanel>
 
                   <StackPanel Spacing="8" IsVisible="{Binding ShowInfix}">
@@ -70,8 +73,11 @@
                                Text="Поддерживаются скобки, унарный минус и функции. Пример: 2 + 2 * (3 - 1) ^ 2 + sqrt(16)" />
                     <TextBox Text="{Binding InfixInput}" Classes="mono" Height="80"
                              AcceptsReturn="True" TextWrapping="Wrap" />
-                    <Button Classes="primary" Content="Перевести и вычислить" Command="{Binding RunCurrentCommand}"
-                            HorizontalAlignment="Left" />
+                    <WrapPanel ItemSpacing="8" LineSpacing="8">
+                      <Button Classes="primary" Content="Перевести и вычислить" Command="{Binding RunCurrentCommand}" />
+                      <Button Classes="ghost" Content="Открыть файл…" Click="LoadInfixFileClick" />
+                    </WrapPanel>
+                    <TextBlock Classes="muted" Text="{Binding ComplexityText}" />
                   </StackPanel>
 
                   <TextBlock Classes="muted" Text="{Binding Status}" />

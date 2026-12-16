@@ -22,4 +22,18 @@ public partial class LinkedListView : UserControl
             viewModel.LoadValuesFromFile(file.Text, file.Name);
         }
     }
+
+    private async void LoadSecondFileClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not LinkedListPageViewModel viewModel)
+        {
+            return;
+        }
+
+        var result = await FileDialogService.PickTextFileAsync(this);
+        if (result is { } file)
+        {
+            viewModel.LoadSecondListFromFile(file.Text, file.Name);
+        }
+    }
 }

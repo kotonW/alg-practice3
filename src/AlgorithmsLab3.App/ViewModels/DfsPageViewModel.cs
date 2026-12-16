@@ -12,7 +12,7 @@ public sealed class DfsPageViewModel : GraphPageViewModelBase
         Initialize();
     }
 
-    public override string PartLabel => "ЧАСТЬ 3 · СТЕК";
+    public override string PartLabel => "ДОПОЛНИТЕЛЬНО · СТЕК";
 
     public override string PageTitle => "Обход графа в глубину (DFS)";
 

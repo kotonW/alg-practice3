@@ -12,7 +12,7 @@ public sealed class BfsPageViewModel : GraphPageViewModelBase
         Initialize();
     }
 
-    public override string PartLabel => "ЧАСТЬ 3 · ОЧЕРЕДЬ";
+    public override string PartLabel => "ДОПОЛНИТЕЛЬНО · ОЧЕРЕДЬ";
 
     public override string PageTitle => "Обход графа в ширину (BFS)";
 

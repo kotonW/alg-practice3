@@ -35,10 +35,27 @@ public sealed class PostfixTree
 
     public int Leaves { get; }
 
+    /// <summary>
+    /// Разбивает запись на токены. Если в записи есть пробелы, токены разделяются пробелами
+    /// (так можно использовать метки из нескольких символов). Если пробелов нет — как в записи
+    /// «ABD*G***CE**FH**J**» из задания — каждый символ считается отдельным токеном.
+    /// </summary>
+    public static string[] Tokenize(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var trimmed = text.Trim();
+        if (trimmed.Length > 0 && !trimmed.Any(char.IsWhiteSpace))
+        {
+            return trimmed.Select(symbol => symbol.ToString()).ToArray();
+        }
+
+        return trimmed.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+    }
+
     public static PostfixTree Parse(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
-        var tokens = text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        var tokens = Tokenize(text);
         if (tokens.Length == 0)
         {
             throw new FormatException("Введите запись дерева.");

@@ -137,6 +137,29 @@ public sealed partial class StepPlayerViewModel : ObservableObject
         CurrentIndex = Steps.Count > 0 ? 0 : -1;
     }
 
+    /// <summary>
+    /// Дописывает шаги нового действия в конец журнала и переходит к первому из них.
+    /// Прежние шаги остаются, поэтому историю действий можно пролистать назад.
+    /// </summary>
+    public void Append(IEnumerable<IAlgoStep> steps)
+    {
+        Pause();
+        var first = Steps.Count;
+        var number = Steps.Count + 1;
+        foreach (var step in steps)
+        {
+            Steps.Add(new StepItem(number++, step));
+        }
+
+        OnPropertyChanged(nameof(HasSteps));
+        OnPropertyChanged(nameof(SliderMax));
+        OnPropertyChanged(nameof(CounterText));
+        if (Steps.Count > first)
+        {
+            CurrentIndex = first;
+        }
+    }
+
     /// <summary>Убирает все шаги (страница возвращается в состояние «между операциями»).</summary>
     public void Clear()
     {
