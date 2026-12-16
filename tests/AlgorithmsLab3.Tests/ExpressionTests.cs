@@ -95,6 +95,12 @@ public sealed class InfixToPostfixConverterTests
     [InlineData("1,5 + 1,5", "1.5 1.5 +", 3)]
     [InlineData("sin(0) + cos(0)", "0 sin 0 cos +", 1)]
     [InlineData("10 / 4", "10 4 /", 2.5)]
+    [InlineData("-2^-3", "2 3 neg ^ neg", -0.125)]
+    [InlineData("-2^(-3)", "2 3 neg ^ neg", -0.125)]
+    [InlineData("2^-3*4", "2 3 neg ^ 4 *", 0.5)]
+    [InlineData("2^-1^2", "2 1 2 ^ neg ^", 0.5)]
+    [InlineData("2^--2", "2 2 neg neg ^", 4)]
+    [InlineData("-2^2", "2 2 ^ neg", -4)]
     public void Convert_ProducesPostfixAndValue(string infix, string expectedPostfix, double expectedValue)
     {
         var conversion = InfixToPostfixConverter.Convert(infix);

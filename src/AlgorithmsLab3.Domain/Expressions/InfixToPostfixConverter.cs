@@ -87,7 +87,9 @@ public static class InfixToPostfixConverter
                         text = "neg";
                     }
 
-                    while (!operators.IsEmpty)
+                    // Унарный минус префиксный: левого операнда у него нет,
+                    // поэтому он ничего не выталкивает (иначе ломается 2 ^ -3).
+                    while (text != "neg" && !operators.IsEmpty)
                     {
                         var top = operators.Top();
                         if (top.Kind == TokenKind.LeftParenthesis)
